@@ -1,94 +1,108 @@
-<p align="center">
-  <img src="assets/Apresentacao_Pitch-01.png" width="80%" alt="Project Cover" />
-</p>
+# Digital Journalism: Reading Retention, Device and Traffic Volume
 
-# 📊 Digital Journalism: Mobile or Traffic Volume?
-### A Comparative Analysis between UOL, G1, and Estadão
+**Modelagem da retenção de leitura em portais de notícias por regressão linear múltipla e ANCOVA**
 
-Project developed for the **CC0290 - Regression Models I** course, taught by Professor **Rafael Bráz Azevedo Farias** at the Federal University of Ceará (UFC).
+Study of the **association** between pageview volume, access device (Mobile/Desktop) and mean reading time per pageview in three Brazilian news portals: **UOL, G1 and Estadão**.
 
-## 👥 Team
+Developed initially for **CC0290 – Regression Models I** at the Federal University of Ceará (UFC), taught by **Prof. Dr. Rafael Bráz Azevedo Farias**. The methodology was subsequently reviewed and extended for a scientific poster presented at the **VII Colóquio de Matemática da Região Nordeste**, Recife, November 23–27, 2026.
 
-* **Pedro Lucas Rodrigues de Oliveira Sá** (Data Science & Diagnostics)
-* **Raquel Queiroz da Silva** (Pitch & Visual Communication)
-* **Wagner Mendes Crispim** (Methodology & Modeling)
+> **Research status:** Observational and exploratory. Results describe associations, not causal effects. The original class presentation and notebook are retained as historical course materials, **not as the definitive scientific interpretation**.
 
-## 🎯 Objective
+## People and credits
 
-To investigate the association between the volume of views, the access device (Mobile or Desktop), and reading retention in three major Brazilian news portals: UOL, G1, and Estadão.
+- **Pedro Lucas Rodrigues de Oliveira Sá:** data analysis and model diagnostics; coauthor of the colloquium poster.
+- **Wagner Mendes Crispim:** methodology and modeling; coauthor of the colloquium poster.
+- **Raquel Queiroz da Silva:** pitch and visual communication in the original course project.
+- **Scientific advisor:** Prof. Dr. Rafael Bráz Azevedo Farias.
 
-## 🎓 Academic Presentation
+The participation certificate documents attendance at the event (35 hours). The poster documents the scientific work presented; these are distinct records.
 
-This work was **accepted for presentation at the VII Colóquio de Matemática da Região Nordeste**, organized by the Sociedade Brasileira de Matemática (SBM).
+## Data and research question
 
-<p align="center">
-  <img src="assets/resumo-coloquio.jpg" width="80%" alt="Accepted abstract submitted to the VII Colóquio de Matemática da Região Nordeste" />
-</p>
+The data contain **72 monthly aggregated records**: 3 portals × 2 devices × 12 months, April 2025 through March 2026. The data were tabulated from Comscore audience reports for the course research; public research use was authorized by the team.
 
-📄 [Download the accepted abstract](assets/resumo-coloquio.pdf)
+- **Response, Y:** mean reading time per pageview, in **minutes per visualization** (operational proxy for reading retention, **not** a retention rate or a validated unique-person engagement measure).
+- **Volume, V:** pageviews measured in **millions**; these are **not counts of unique people**.
+- **Device, M:** Mobile = 1; Desktop = 0.
+- **Portal, J:** UOL, G1 or Estadão. Estadão is the reference category in the integrated models.
 
-[🔗 VII Colóquio de Matemática da Região Nordeste](https://sbm.org.br/coloquio-nordeste-7/)
+**Research question:** How are device type and pageview volume associated with reading retention, and does the volume association differ across portals?
 
-## 🛠️ Techniques Used
+## Analysis: original model and methodological extension
 
-* Multiple Linear Regression
-* Multicollinearity Diagnostics (Variance Inflation Factor - VIF)
-* Analysis of Covariance (ANCOVA)
-* Data Visualization and Interpretation in Python
+The course project included separate OLS regressions for each portal and a pooled additive ANCOVA. The poster adds a portal-by-volume interaction.
 
----
+**M0 — pooled additive ANCOVA (common volume slope):**
 
-## 📈 Exploratory Data Analysis (EDA)
+`Y ~ V + M + C(J)`
 
-Before modeling, we explored the marginal behavior of our variables. The data clearly shows an overwhelming structural advantage for Mobile devices across the board, both in absolute traffic and retention stability over time.
+**M1 — ANCOVA with portal-specific volume slopes:**
 
-<p align="center">
-  <img src="assets/Apresentacao_Pitch-09.png" width="48%" alt="Boxplot Distribution" />
-  <img src="assets/Apresentacao_Pitch-10.png" width="48%" alt="Seasonality Trends" />
-</p>
+`Y ~ V * C(J) + M`
 
----
+Both models include portal effects and a common coefficient for Mobile vs Desktop. Only M1 permits **different volume slopes across portals**. Neither model includes a month effect; descriptive trends through the year do not establish statistically adjusted seasonality.
 
-## 🔍 Key Insights & Methodology
+### Reproduced model comparison
 
-The core of our analysis revealed a severe statistical challenge: **Multicollinearity**. 
+The following values were independently recomputed from the CSV in this repository by ordinary least squares. The RMSE is calculated as `sqrt(SSR / 72)` (**within-sample**, not out-of-sample prediction error).
 
-When plotting the correlation between Volume and Retention (Scatterplot below), we observed a "statistical myopia" in portals with massive traffic like UOL. By calculating the **Variance Inflation Factor (VIF)**, we discovered that the Mobile traffic volume completely masked the independent effects of the variables (VIF > 40). Estadão, having a more balanced audience, served as our natural control group.
+| Metric | M0 (additive) | M1 (volume × portal) |
+|:--|--:|--:|
+| Adjusted R² | 0.8249 | 0.9305 |
+| Within-sample RMSE (minutes/pageview) | 0.1198 | 0.0744 |
+| AIC | -91.19 | -155.88 |
 
-<p align="center">
-  <img src="assets/Apresentacao_Pitch-08.png" width="48%" alt="Correlation and Dispersion" />
-  <img src="assets/Apresentacao_Pitch-07.png" width="48%" alt="VIF Analysis" />
-</p>
+The classical nested-model comparison, **recalculated from the shared CSV**, is **F(2, 65) = 51.87, p < 0.001**. **Important correction:** the printed conference poster reports **F = 53.33**. That numeric discrepancy is not explained by rounding and requires a correction/erratum to the poster. The direction of the comparison is unchanged, but the classical p-value must be interpreted cautiously because its error assumptions may fail.
 
-### Model Diagnostics: Residuals & Normality
-To validate the reliability of our ANCOVA model and its P-values, we performed residual diagnostics. The tests (Omnibus and Jarque-Bera) and visual plots confirmed that the model's errors follow a normal distribution, securing our statistical inferences.
+### Descriptive findings and M1 slopes
 
-<p align="center">
-  <img src="assets/residuals_histogram.png" width="48%" alt="Residuals Histogram" />
-  <img src="assets/residuals_qqplot.png" width="48%" alt="QQ-Plot" />
-</p>
+- The Mobile category had higher mean minutes per pageview than Desktop in all three portals. In **34 of 36** matched portal–month comparisons, the observed Mobile value was higher.
+- M1 estimates a **negative volume slope in Estadão**, about **-0.00409 minutes/pageview per additional million pageviews**, conditional on the modeled device term.
+- M1 estimates **small positive volume slopes** for G1 and UOL; their individual slope tests are **not significant at 5% with HC3 robust standard errors**.
+- A higher Mobile mean does **not** establish that using a mobile device causes higher retention. Volume and device are highly entangled, including a lack of overlap in observed volume ranges within each portal.
 
----
+## Statistical diagnostics and limitations
 
-## 🚀 Conclusions & Business Recommendations
+**Multicollinearity and support.** In portal-specific models with volume and device, VIF values are approximately **44.51 (UOL), 19.65 (G1), and 3.29 (Estadão)**. The observed pageview-volume ranges of Mobile and Desktop do **not** overlap within any portal. A lower VIF does not make Estadão a causal control group, and pooling the data into ANCOVA **does not automatically remove collinearity or identify device effects**.
 
-Our findings prove that mobile audience retention is categorically superior. Relying solely on raw traffic metrics is a mistake. These models guide targeted corporate investments, advertising strategies, and seasonal content planning.
+**Heteroskedasticity.** In M1, the Breusch–Pagan test gives **p ≈ 0.00067**, suggesting nonconstant residual variance. **HC3** estimates heteroskedasticity-robust coefficient standard errors; it does not alter OLS fitted coefficients or fix data limitations.
 
-<p align="center">
-  <img src="assets/Apresentacao_Pitch-17.png" width="80%" alt="Conclusions" />
-</p>
+**Temporal dependence.** The records form six short monthly series (portal × device), each with 12 observations. The exploratory Durbin–Watson diagnostics suggest possible autocorrelation. **HC3 does not account for serial correlation**, so hypothesis tests and confidence intervals must remain tentative.
 
----
+**Prediction and interpretation.** AIC, R² and RMSE above measure fit **on the same observations used to estimate the models**. The data do not establish causal or business-policy effects, nor do they demonstrate that the models generalize to future months.
 
-## 📁 Repository Structure
+## Reproducibility
 
-* `Relatorio_Tecnico.pdf`: Technical report specifying the intellectual contributions of the team members.
-* `Apresentacao_Pitch.pdf`: Visual presentation developed for the project pitch.
-* `Analise_Retencao_Comscore.ipynb`: Jupyter Notebook containing the complete analysis process, from data cleaning to regression models and ANCOVA.
-* `Comscores_UOL_G1_Estadao.csv`: The raw dataset used in the study.
-* `assets/`: Folder containing all images and diagnostic plots used in this documentation.
+Files in this folder:
 
-## 🔗 Links
+| File | Purpose |
+|:--|:--|
+| `Comscores_UOL_G1_Estadão.csv` | Authorized aggregated monthly data (72 observations). |
+| **`analise_revisada.py`** | Reproducible M0/M1 comparisons, HC3 coefficient tests and diagnostics; **start here**. |
+| `Analise_Retencao_Comscore.ipynb` | Original course analysis notebook (historical record; contains interpretations superseded by this README). |
+| `Apresentacao_Pitch.pdf` | Original course pitch (historical record; **not the updated conference analysis**). |
+| `Relatorio_Tecnico.pdf` | Course technical report (historical record). |
+| `assets/` | Original figures and accepted colloquium abstract. |
 
-* **Google Colab (Interactive Notebook):** [Access Here](https://colab.research.google.com/drive/1GuxA5vyoD5EFkKfm3SN-R9mArqJ-yJVs?usp=sharing)
-* **Canva Presentation (Pitch Deck):** [Access Here](https://canva.link/jmt657h5t73t67v)
+Run the updated analysis from this folder (Python 3):
+
+```bash
+python -m pip install numpy pandas statsmodels patsy
+python analise_revisada.py
+```
+
+The latest conference poster is being retained as a separate record. **Its printed nested F statistic is flagged for correction above.** Do not treat it as a substitute for the executable analysis.
+
+## Event
+
+**VII Colóquio de Matemática da Região Nordeste**, Recife, Pernambuco, November 23–27, 2026. Poster title: *Modelagem da retenção de leitura em portais de notícias por regressão linear múltipla e ANCOVA*.
+
+The original submission and course deliverables are part of the project's history; the current analysis and disclosures reflect subsequent methodological review.
+
+[Event information](https://sbm.org.br/coloquio-nordeste-7/) · [Colloquium abstract](assets/resumo-coloquio.pdf)
+
+## Scope of the revision
+
+This README corrects overstatements in the initial project narrative, including claims that ANCOVA **solved multicollinearity**, that Estadão provided a **natural causal control group**, that normality tests **validated the full model**, or that observational associations **proved device-driven retention or investment outcomes**. Those statements are not supported by the available analysis.
+
+**Original documents are preserved for transparency**, and the new script is intended to provide an auditable computational point of reference.
