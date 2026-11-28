@@ -3,11 +3,11 @@ Repository for academic projects, research, and technical outreach activities de
 
 ## 🌟 Featured Projects
 
-### 📊 [Digital Journalism: Mobile vs. Traffic Volume](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Digital-Journalism-Retention-Analysis)
-**Academic Project - Regression Models I (CC0290)**
-* **Scope:** Econometric analysis using Multiple Linear Regression and ANCOVA to evaluate reading retention in digital media.
-* **Context:** Addressed severe multicollinearity challenges (VIF > 40) to isolate the effects of access device and traffic volume using data from UOL, G1, and Estadão.
-* **Content:** Includes Jupyter Notebooks with robust residual diagnostics, technical report, and executive pitch presentation.
+### 📊 [Digital Journalism: Reading Retention and Traffic Volume](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Digital-Journalism-Retention-Analysis)
+**Regression Models I (CC0290), UFC → VII Colóquio de Matemática da Região Nordeste (Recife, 2026)**
+* **Origin:** Course project on reading retention across UOL, G1 and Estadão, using multiple linear regression and ANCOVA.
+* **Development:** Extended to a scientific poster at the VII Colóquio, comparing additive ANCOVA (M0) with a portal-specific volume interaction (M1).
+* **Documentation:** Original course pitch, report, notebook, authorized data, revised analysis and discussion of statistical limitations. Observational associations, not causal effects.
 
 ### 🐍 [Python Data Treatment Course - SEST 2026](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Extension-and-Teaching-Assistantship/2026-Python-Data-Treatment-Course-SEst)
 **Technical Coordinator & Instructor (Gauss Jr.)**
