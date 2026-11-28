@@ -96,7 +96,7 @@ The poster documents the research presented at the event. The certificate record
 - **[Google Colab notebook](https://colab.research.google.com/drive/1kfK6bkogZKJLR0Ll3SOkLOo5E7sB9Vv9)**: reorganized analysis notebook, updated after the conference.
 - **[Reproducibility script](analise_revisada.py)**: M0/M1 fits and additional statistical diagnostics.
 
-The older course materials remain in the repository as part of the project's history, but **the focus here is the work developed and presented at the colloquium**.
+The earlier course project is acknowledged as the starting point. This folder now focuses on **the analysis, poster, and participation records from the colloquium**.
 
 <details>
 <summary><strong>Technical note: F-test result</strong></summary>
