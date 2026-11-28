@@ -8,6 +8,22 @@ Developed initially for **CC0290 – Regression Models I** at the Federal Univer
 
 > **Research status:** Observational and exploratory. Results describe associations, not causal effects. The original class presentation and notebook are retained as historical course materials, **not as the definitive scientific interpretation**.
 
+## Da disciplina ao Colóquio | From coursework to conference
+
+Este projeto começou na disciplina **CC0290 – Modelos de Regressão I**, do Bacharelado em Estatística da **Universidade Federal do Ceará (UFC)**, ministrada pelo **Prof. Dr. Rafael Bráz Azevedo Farias**. A proposta inicial era analisar, com regressão linear múltipla e ANCOVA, a relação entre o volume de visualizações e a retenção média de leitura em UOL, G1 e Estadão, considerando acessos Mobile e Desktop.
+
+O trabalho original foi desenvolvido por **Pedro Lucas Rodrigues de Oliveira Sá, Raquel Queiroz da Silva e Wagner Mendes Crispim**, com apresentação em formato de *pitch* na disciplina. O [material apresentado na disciplina](Apresentacao_Pitch.pdf), o [relatório técnico](Relatorio_Tecnico.pdf) e o [notebook original](Analise_Retencao_Comscore.ipynb) permanecem no repositório como registro dessa etapa.
+
+Mais tarde, a pesquisa foi revisitada e ampliada para o **VII Colóquio de Matemática da Região Nordeste**, realizado em **Recife (PE), de 23 a 27 de novembro de 2026**. Nessa etapa, **Pedro Lucas Rodrigues de Oliveira Sá e Wagner Mendes Crispim**, sob orientação do Prof. Rafael, assinaram o pôster **“Modelagem da retenção de leitura em portais de notícias por regressão linear múltipla e ANCOVA”**. A apresentação comparou a ANCOVA aditiva original (**M0**) com uma especificação que permite inclinações distintas para o volume por portal (**M1**) e discutiu limites de interpretação dos resultados.
+
+- [Resumo submetido ao Colóquio](assets/resumo-coloquio.pdf)
+- [Registro da participação e fotos no LinkedIn](https://lnkd.in/p/du_GWH7P)
+- [Informações sobre o evento](https://sbm.org.br/coloquio-nordeste-7/)
+
+**Organização do acervo:** os documentos da disciplina representam a versão inicial; a análise e a documentação revisadas representam o desenvolvimento posterior. O pôster apresentado é um registro histórico da comunicação científica, inclusive de valores que foram verificados novamente após o evento. Essas etapas não devem ser confundidas com uma única versão final.
+
+---
+
 ## People and credits
 
 - **Pedro Lucas Rodrigues de Oliveira Sá:** data analysis and model diagnostics; coauthor of the colloquium poster.
