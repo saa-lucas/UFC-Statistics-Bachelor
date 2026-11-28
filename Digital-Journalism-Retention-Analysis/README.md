@@ -22,7 +22,7 @@ This research began in the **Regression Models I (CC0290)** course during my Sta
 
 The conference poster, **“Modelagem da retenção de leitura em portais de notícias por regressão linear múltipla e ANCOVA,”** was presented by **Pedro Lucas Rodrigues de Oliveira Sá** and **Wagner Mendes Crispim**, under the supervision of **Prof. Dr. Rafael Bráz Azevedo Farias**.
 
-The original course project also included **Raquel Queiroz da Silva**, who contributed to the pitch and visual communication. The conference work represents a later stage of the study.
+The initial classroom version involved **Pedro Lucas Rodrigues de Oliveira Sá**, **Wagner Mendes Crispim**, and **Raquel Queiroz da Silva**. The later conference poster was authored by Pedro Lucas and Wagner.
 
 ## Research overview
 
