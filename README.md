@@ -3,11 +3,11 @@ Repository for academic projects, research, and technical outreach activities de
 
 ## 🌟 Featured Projects
 
-### 📊 [Digital Journalism: Reading Retention and Traffic Volume](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Digital-Journalism-Retention-Analysis)
-**Regression Models I (CC0290), UFC → VII Colóquio de Matemática da Região Nordeste (Recife, 2026)**
-* **Origin:** Course project on reading retention across UOL, G1 and Estadão, using multiple linear regression and ANCOVA.
-* **Development:** Extended to a scientific poster at the VII Colóquio, comparing additive ANCOVA (M0) with a portal-specific volume interaction (M1).
-* **Documentation:** Original course pitch, report, notebook, authorized data, revised analysis and discussion of statistical limitations. Observational associations, not causal effects.
+### 📊 [Reading Retention in Digital Journalism](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Digital-Journalism-Retention-Analysis)
+**Scientific poster | VII Colóquio de Matemática da Região Nordeste, Recife (2026)**
+* **Background:** Began in Regression Models I at UFC and was later expanded for presentation at the colloquium.
+* **Analysis:** Multiple linear regression and ANCOVA (M0 vs. M1) using aggregated audience data from UOL, G1 and Estadão.
+* **Materials:** [Conference poster](Digital-Journalism-Retention-Analysis/Poster_VII_Coloquio_2026.pdf), [participation certificate](Digital-Journalism-Retention-Analysis/Certificado_Participacao_VII_Coloquio_2026.pdf), Python analysis and documented statistical limitations.
 
 ### 🐍 [Python Data Treatment Course - SEST 2026](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Extension-and-Teaching-Assistantship/2026-Python-Data-Treatment-Course-SEst)
 **Technical Coordinator & Instructor (Gauss Jr.)**
