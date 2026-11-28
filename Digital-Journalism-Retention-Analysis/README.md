@@ -52,7 +52,7 @@ The following values were independently recomputed from the CSV in this reposito
 | Within-sample RMSE (minutes/pageview) | 0.1198 | 0.0744 |
 | AIC | -91.19 | -155.88 |
 
-The classical nested-model comparison, **recalculated from the shared CSV**, is **F(2, 65) = 51.87, p < 0.001**. **Important correction:** the printed conference poster reports **F = 53.33**. That numeric discrepancy is not explained by rounding and requires a correction/erratum to the poster. The direction of the comparison is unchanged, but the classical p-value must be interpreted cautiously because its error assumptions may fail.
+The classical **two-model** comparison, recalculated from the shared CSV via `anova_lm(m0, m1)`, is **F(2, 65) = 51.87, p < 0.001**. **Important correction:** the printed conference poster reports **F = 53.33**. We traced this difference to computing `anova_lm(m0, m1, m2)` with a third, more complex model **M2**: that three-model table uses the residual variance from M2 for the displayed M0→M1 comparison. It therefore does **not** give the direct two-model F(2,65) test. The R², RMSE and AIC values of M0 and M1 agree with the CSV. This numeric correction does not affect the broad within-sample comparison, but classical F-test inference remains conditional on assumptions that may fail.
 
 ### Descriptive findings and M1 slopes
 
