@@ -7,7 +7,6 @@ Repository for academic projects, research, and technical outreach activities de
 **Scientific poster | VII Colóquio de Matemática da Região Nordeste, Recife (2026)**
 * **Background:** Originated in the Regression Models I course at UFC and was subsequently expanded and presented at the colloquium by Pedro Lucas Rodrigues de Oliveira Sá and Wagner Mendes Crispim, under the supervision of **Prof. Dr. Rafael Bráz Azevedo Farias**. Raquel Queiroz da Silva participated in the initial classroom project.
 * **Analysis:** Investigated associations between pageview volume, access device, and average reading time across UOL, G1, and Estadão using multiple linear regression and ANCOVA (M0 vs. M1), with attention to model diagnostics and limitations.
-* **Materials:** [Conference poster](Digital-Journalism-Retention-Analysis/Poster_VII_Coloquio_2026.pdf), [participation certificate (35 hours)](Digital-Journalism-Retention-Analysis/Certificado_Participacao_VII_Coloquio_2026.pdf), [Python analysis in Google Colab](https://colab.research.google.com/drive/1kfK6bkogZKJLR0Ll3SOkLOo5E7sB9Vv9), and [reproducibility script](Digital-Journalism-Retention-Analysis/analise_revisada.py).
 
 ### 🐍 [Python Data Treatment Course - SEST 2026](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Extension-and-Teaching-Assistantship/2026-Python-Data-Treatment-Course-SEst)
 **Technical Coordinator & Instructor (Gauss Jr.)**
