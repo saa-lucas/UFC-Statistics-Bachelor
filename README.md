@@ -5,9 +5,9 @@ Repository for academic projects, research, and technical outreach activities de
 
 ### 📊 [Reading Retention in Digital Journalism](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Digital-Journalism-Retention-Analysis)
 **Scientific poster | VII Colóquio de Matemática da Região Nordeste, Recife (2026)**
-* **Background:** Began in Regression Models I at UFC and was later expanded for presentation at the colloquium.
-* **Analysis:** Multiple linear regression and ANCOVA (M0 vs. M1) using aggregated audience data from UOL, G1 and Estadão.
-* **Materials:** [Conference poster](Digital-Journalism-Retention-Analysis/Poster_VII_Coloquio_2026.pdf), [participation certificate](Digital-Journalism-Retention-Analysis/Certificado_Participacao_VII_Coloquio_2026.pdf), Python analysis and documented statistical limitations.
+* **Background:** Originated in the Regression Models I course at UFC and was subsequently expanded and presented at the colloquium by Pedro Lucas Rodrigues de Oliveira Sá and Wagner Mendes Crispim, under the supervision of **Prof. Dr. Rafael Bráz Azevedo Farias**. Raquel Queiroz da Silva participated in the initial classroom project.
+* **Analysis:** Investigated associations between pageview volume, access device, and average reading time across UOL, G1, and Estadão using multiple linear regression and ANCOVA (M0 vs. M1), with attention to model diagnostics and limitations.
+* **Materials:** [Conference poster](Digital-Journalism-Retention-Analysis/Poster_VII_Coloquio_2026.pdf), [participation certificate (35 hours)](Digital-Journalism-Retention-Analysis/Certificado_Participacao_VII_Coloquio_2026.pdf), [Python analysis in Google Colab](https://colab.research.google.com/drive/1kfK6bkogZKJLR0Ll3SOkLOo5E7sB9Vv9), and [reproducibility script](Digital-Journalism-Retention-Analysis/analise_revisada.py).
 
 ### 🐍 [Python Data Treatment Course - SEST 2026](https://github.com/saa-lucas/UFC-Statistics-Bachelor/tree/main/Extension-and-Teaching-Assistantship/2026-Python-Data-Treatment-Course-SEst)
 **Technical Coordinator & Instructor (Gauss Jr.)**
@@ -24,8 +24,9 @@ Repository for academic projects, research, and technical outreach activities de
 ---
 
 ## 📂 Repository Structure
-* **`/Extension-and-Teaching-Assistantship/`**: Materials developed for academic monitoring and technical outreach events (Gauss Jr., SEST).
-* **`/Projects/`**: Academic papers and statistical modeling scripts.
+* **[`/Digital-Journalism-Retention-Analysis/`](Digital-Journalism-Retention-Analysis/)**: Conference poster, certificate, authorized audience data, and statistical analysis.
+* **[`/Extension-and-Teaching-Assistantship/`](Extension-and-Teaching-Assistantship/)**: Teaching, training, and outreach activities (Gauss Jr., SEST).
+* **[`/Minicourses/`](Minicourses/)**: Additional academic minicourse materials.
 
 ---
 ### 🛠️ Main Technologies
